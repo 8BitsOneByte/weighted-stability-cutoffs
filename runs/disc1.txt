@@ -1,0 +1,30 @@
+k 1 disc order 0 remaining degree 2 nodes 1 1 positive roots 0
+regularized discriminant 87d31084c50ffd78f83516e02222e490224fd6dd102ce04eaed5976b35420fd4
+parameter -1 degree 2 real roots 2
+parameter 0 degree 1 real roots 1
+parameter 1 degree 2 real roots 2
+k 2 disc order 2 remaining degree 10 nodes 3 3 positive roots 0
+regularized discriminant 4f2c5f9e8e4cce20903eb5e78edcfd4e70cdb02b270943fc457aa8d9d0b8e7ca
+parameter -1 degree 5 real roots 5
+parameter 0 degree 3 real roots 3
+parameter 1 degree 5 real roots 5
+k 3 disc order 6 remaining degree 24 nodes 1 5 positive roots 0
+regularized discriminant 4466efc645ef282a35fe0b61e9d9cde4025723f14daf7d89f92e71dda435cf74
+parameter -1 degree 8 real roots 8
+parameter 0 degree 5 real roots 5
+parameter 1 degree 8 real roots 8
+k 4 disc order 12 remaining degree 44 nodes 1 7 positive roots 0
+regularized discriminant 71a6717343e8bdeaedae952a992cc84852bf1616d3d183e5ccd54a1ae9db6e5a
+parameter -1 degree 11 real roots 11
+parameter 0 degree 7 real roots 7
+parameter 1 degree 11 real roots 11
+k 5 disc order 20 remaining degree 70 nodes 1 195 positive roots 2
+regularized discriminant 88a4c9021c30ae0fdf6b616acbbc42a799831e0801365ea3dcf072290fdde2ae
+isolated in units of 10^-10 799767386162 799767386163
+isolated in units of 10^-10 3726508281720 3726508281721
+parameter -1 degree 14 real roots 14
+parameter 0 degree 9 real roots 9
+parameter 1 degree 14 real roots 14
+parameter 200 degree 14 real roots 12
+parameter 400 degree 14 real roots 14
+All checks passed.

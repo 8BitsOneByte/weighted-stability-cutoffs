@@ -1,0 +1,581 @@
+\input{style}
+\hypersetup{pdftitle={Two sharp cutoffs for weighted Jacobi--Stirling stability}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\Lag}{\mathcal L}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two sharp cutoffs for weighted\\[3pt] Jacobi--Stirling stability\par}
+\draft
+\end{center}
+
+\begin{abstract}
+We resolve the exponential stability question in Conjecture 6.4 of Xie. The bivariate polynomial is real stable precisely in orders one through four. At every order $k\ge5$ a single formula for a positive real parameter produces a polynomial with nonreal zeros. For this same parameter the number of distinct conjugate pairs grows at least linearly with $k$. The first failure admits a short rational certificate. We also give the exact interval of parameters producing nonreal zeros at order five. For large orders the obstruction comes from the first two layers of a multichain expansion. The relevant scaling limit is a sum of two exponentials, and a uniform bound on the function and its first two derivatives reduces the proof to small integer calculations. For general positive weights we prove a necessary inequality on every interval of indices. The bivariate polynomial with binomial weights has a different cutoff, at order nine.
+\end{abstract}
+
+\section{The polynomial and the cutoff}
+Let $A_{k,i}(x)$ be the Jacobi--Stirling descent polynomial, summed over the choices of $i$ deleted barred letters out of $k$, with no terminal descent. We use the convention of Xie \cite[eqs.~(3), (6), (7)]{Xie}, omitting the extra factor $x$ in the generating numerator of Gessel, Lin and Zeng \cite{GLZ}. Put
+\[
+ Q_{k,c}(t)=(1+t)^{k-1+c} A_{k,k-c}\left(\frac{t}{1+t}\right),
+ \qquad 0\le c\le k .
+\]
+For clarity, the following recurrence can serve as the definition. With indices outside their range set to zero, define
+\[
+ L_m p=(1+(m+2)t)p+t(1+t)p',\qquad
+ Q_{1,0}=1,\quad Q_{1,1}=1+2t.
+\]
+Then for $k\ge2$,
+\begin{equation}\label{Q}
+ Q_{k,c}=L_{k-1}\left(Q_{k-1,c}+L_{k-1}Q_{k-1,c-1}\right).
+\end{equation}
+In particular the coefficients are positive, $\deg Q_{k,c}=k+c-1$ and $Q_{k,c}(0)=\binom kc$.
+
+A real polynomial in two variables is real stable if it never vanishes when both arguments lie in $\HH=\{z:\operatorname{Im}z>0\}$. Consider the polynomial
+\begin{equation}\label{E}
+ \E_k(t,y)=k!\sum_{c=0}^k\frac{(-yt(1+t))^{k-c}}{c!}Q_{k,c}(t).
+\end{equation}
+This is $k!$ times the displayed exponential polynomial in \cite[Conjecture~6.4]{Xie}. The factorial in the denominator is indexed by $c$. The conclusions below concern this precise expression. They do not address individual real-rootedness in the original descent array, which is the subject of \cite[Conjecture~15]{GLZ}.
+
+\begin{theorem}\label{cutoff}
+For $k\ge1$, $\E_k$ is real stable if and only if $k\le4$. In fact, set
+\[
+ \tau_k=\frac{7}{16\cdot4^k},\qquad
+ y_k=\frac{3}{k^2\tau_k},\qquad F_k(T)=\E_k(\tau_k T,y_k).
+\]
+For every $k\ge5$ we have
+\begin{equation}\label{uniform}
+ \Lag F_k(1):=F'_k(1)^2-F_k(1)F_k''(1)<-1/200.
+\end{equation}
+\end{theorem}
+
+In Section~5 we show that the number of distinct nonreal pairs for this same section is at least $k/(40\pi)-13$.
+
+We first record a small certificate for the negative answer alone. If $p$ is real-rooted then $\Lag p(x)\ge0$ on $\R$, since away from its zeros
+\[
+ \frac{\Lag p(x)}{p(x)^2}=\sum_{\rho}\frac1{(x-\rho)^2}
+\]
+with zeros repeated according to multiplicity. Real specialization of one argument of a stable polynomial leaves a stable polynomial or zero by Hurwitz's theorem. The latter possibility is excluded here by $\E_k(0,y)=1$.
+
+\begin{proposition}\label{quick}
+The polynomial $\E_5(t,200)$ has a nonreal zero.
+\end{proposition}
+\begin{proof}
+Set $p=\E_5(\,\cdot\,,200)$. At $t=1/1500$ we have
+\[
+ \frac{26}{1000}<p(t)<\frac{27}{1000},\qquad
+ -56<p'(t)<0,\qquad p''(t)>2\,000\,000.
+\]
+For direct verification, the coefficients in increasing order, from \eqref{Q} and \eqref{E}, are
+\begin{center}\small
+\begin{tabular}{@{}rr rr rr@{}}
+\toprule
+$i$ & $[t^i]p$ & $i$ & $[t^i]p$ & $i$ & $[t^i]p$\\
+\midrule
+0 & 1 & 5 & 44369102007874 &10& $-740765009750400000$\\
+1 & $-3642$ & 6 & $-631324246897288$ &11& $-850345224960000000$\\
+2 & 4498590 & 7 & $-17360534560974912$ &12& $-585477312000000000$\\
+3 & $-1912751952$ & 8 & $-117911731505658240$ &13& $-223171200000000000$\\
+4 & 80845484705 & 9 & $-390240704321235200$ &14& $-36288000000000000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three comparisons follow by multiplying each by $1500^{14}$ and clearing the remaining constant denominators. Thus $\Lag p(t)<56^2-52000<0$.
+\end{proof}
+
+\section{Stability in small orders}
+The following argument explains why a discriminant test on real parameters suffices. Write $\fall{k}{d}=k!/(k-d)!$ for $0\le d\le k$.
+
+\begin{lemma}\label{boundary}
+For each $k\ge1$, $\E_k$ is stable if and only if $\E_k(\,\cdot\,,r)$ has only real zeros for every real $r$.
+\end{lemma}
+\begin{proof}
+We have seen the forward implication. Suppose all real sections are real-rooted. The leading coefficient in $y$ is $(-t(1+t))^k k! Q_{k,0}(t)$. It is nonzero on $\HH$ by taking the limit $r^{-k}\E_k(t,r)$ as $r\to+\infty$ and using Hurwitz's theorem. Thus the number of upper half-plane roots in $y$, counted with multiplicity, is constant for $t\in\HH$. No root can cross the real axis, and the degree does not drop.
+
+As $t\to0$, the polynomial $\E_k(t,z/t)$ converges coefficientwise to
+\[
+ \sum_{d=0}^k\binom kd\fall{k}{d}(-z)^d
+ = k!(-z)^k L_k^{\rm Lag}(1/z),
+ \qquad L_k^{\rm Lag}(s)=\sum_{i=0}^k\binom ki\frac{(-s)^i}{i!}.
+\]
+The Laguerre polynomial on the right has $k$ simple positive zeros. Indeed, differentiating $s^k\exp(-s)$ $k$ times and dividing by $k!\exp(-s)$ gives the displayed expression. Integration by parts shows orthogonality against all polynomials of degree less than $k$ on the positive half-line with weight $\exp(-s)$. Fewer than $k$ sign changes would contradict this by taking the product of the linear factors at those changes. Hence for $t=\ii\epsilon$ with $\epsilon>0$ sufficiently small every $z$-root has positive real part, so every $y$-root has negative imaginary part. This proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{low}
+For $1\le k\le4$ all real sections in Lemma~\ref{boundary} are real-rooted. For $k=5$ there are two positive numbers $\alpha<\beta$ such that the section has one conjugate pair off the real line for $\alpha<r<\beta$ and only real roots otherwise. They satisfy
+\begin{align*}
+ 79.9767386162&<\alpha<79.9767386163,\\
+ 372.6508281720&<\beta<372.6508281721.
+\end{align*}
+\end{proposition}
+\begin{proof}
+At $r\ne0$ the degree in $t$ is $3k-1$, with the top coefficient supplied by $c=0$. Put
+\[
+ \Delta_k(r)=\operatorname{disc}_t \E_k(t,r),\qquad
+ D_k(r)=r^{-k(k-1)}\Delta_k(r).
+\]
+For the orders in the table $D_k$ is a polynomial and $D_k(0)\ne0$. Here $N_-,N_+$ count its negative and positive roots, and the last columns count the real roots of $\E_k(\,\cdot\,,r)$ at the indicated samples.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$k$ & $\deg\Delta_k$ & $\deg D_k$ & $N_-$ & $N_+$ & $-1$ & $0$ & $1$ & $200$ & $400$\\
+\midrule
+1&2&2&0&0&2&1&2&&\\
+2&12&10&0&0&5&3&5&&\\
+3&30&24&0&0&8&5&8&&\\
+4&56&44&0&0&11&7&11&&\\
+5&90&70&0&2&14&9&14&12&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+All the counts are exact. The integer algorithm in Appendix~\ref{checks} reproduces this table and the displayed isolating intervals. In order five define $\alpha,\beta$ as the two positive zeros of $D_5$. On each component where the leading coefficient and discriminant are nonzero, the number of real roots is constant. The table samples all of these components. At $\alpha$ and $\beta$ take limits from the exterior intervals. At zero the table accounts for the full degree $2k-1$ separately.
+\end{proof}
+
+
+
+\section{The two leading multichain terms}
+Put $d=k-c$ and
+\[
+ U_{k,d}(t)=(1+t)^d Q_{k,k-d}(t)
+ = (1+t)^{2k-1}A_{k,d}\left(\frac{t}{1+t}\right).
+\]
+Write $u_{k,d,j}=[t^j]U_{k,d}$. All these coefficients are nonnegative and $U_{k,d}$ has degree $2k-1$. The scaling in Theorem~\ref{cutoff} gives
+\begin{equation}\label{scaled}
+ F_k(T)=\sum_{d=0}^k (-3)^d\,\frac{\fall{k}{d}}{k^{2d}}\,T^d U_{k,d}(\tau_k T).
+\end{equation}
+
+\subsection{Positive coefficients and bounds}
+Use the multichain numbers from \cite[eq.~(2)]{Xie},
+\[
+ p_{k,d}(m)=
+ \sum_{1\le b_1\le\cdots\le b_k\le m}
+ (b_1\cdots b_k)^2 e_d(1/b_1,\ldots,1/b_k),
+\]
+where $e_d$ is the elementary symmetric polynomial. The generating identity is
+\[
+ \sum_{m\ge1}p_{k,d}(m)x^{m-1}
+ =\frac{A_{k,d}(x)}{(1-x)^{3k-d+1}}
+ =\frac{1}{(1-x)^{k-d+2}}U_{k,d}\left(\frac{x}{1-x}\right).
+\]
+For the first equality one may group chains by their largest entry. This gives
+$p_{k,d}(m)-p_{k,d}(m-1)=m^2 p_{k-1,d}(m)+m p_{k-1,d-1}(m)$,
+with $p_{0,0}=1$. Summing in $m$ and using $x\,d/dx$ for multiplication by $m$ on the series in $x^m$ gives the descent recurrence, equivalently \eqref{Q} after the change of variables. Therefore, suppressing the subscripts $k,d$,
+\begin{equation}\label{coef}
+ u_0=\binom kd,\qquad u_1=p(2)-(k-d+2)\binom kd,\qquad
+ 0\le u_j\le p(j+1).
+\end{equation}
+For the inequality, the term $u_j$ already contributes its full value to the coefficient of $x^j$ in the last series and all other contributions are nonnegative.
+
+\begin{lemma}\label{chain}
+For all $m\ge1$,
+\[
+ p_{k,d}(m)\le\binom kd m^{2k-d}3^m .
+\]
+Also
+\begin{equation}\label{two}
+ \frac{p_{k,d}(2)}{\binom kd 4^k 2^{-d}}
+ =\frac43\sum_{\ell=0}^d
+       \frac{\fall{d}{\ell}}{3^\ell\fall{k}{\ell}}-\epsilon_{k,d},
+ \qquad 0\le\epsilon_{k,d}\le 2^{-k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix one subset of $d$ indices in the symmetric polynomial. Divide its summand by $m^{2k-d}$. Each occurrence of a letter $i<m$ contributes at most $i/m$, irrespective of the chosen subset. A weakly increasing chain is determined by the multiplicities of the letters below $m$. Summing unrestricted geometric series bounds the result by
+\[
+ \prod_{i<m}(1-i/m)^{-1}=\frac{m^m}{m!}\le\exp(m)<3^m.
+\]
+For $m=2$ group the chains by the number $a$ of ones. The normalized contribution for this $a$ is $4^{-a}\mathbb E[2^H]$, where $H$ counts selected indices among the first $a$ in a uniform $d$-subset of $[k]$. Expanding $2^H$ as the number of subsets of the selected ones yields
+\[
+ \mathbb E[2^H]=\sum_{\ell=0}^d\binom a\ell
+                 \frac{\fall{d}{\ell}}{\fall{k}{\ell}}.
+\]
+Extend the sum over $a$ to infinity using this last polynomial. Its value is at most $2^a$, so the added terms total at most $\sum_{a>k}2^{-a}=2^{-k}$. Now use $\sum_{a\ge0}\binom a\ell4^{-a}=4/(3^{\ell+1})$.
+\end{proof}
+
+\subsection{Choice of scale}
+For each fixed $d$ the contribution of $u_0$ in \eqref{scaled} tends to $(-3T)^d/d!$. The leading part of $u_1$ tends after scaling to the contribution $(7/12)T(-3T/2)^d/d!$. Higher contributions vanish. This suggests the function
+\[
+ F_\infty(T)=\exp(-3T)+\frac7{12}T\exp(-3T/2).
+\]
+In fact $F_k$ and its first two derivatives converge to the corresponding functions on every bounded disk. For the first two terms the factorial denominators and \eqref{two} give summable majorants on each disk. For the higher terms, on $|T|\le R$ with $R\ge1$, use \eqref{coef} and Lemma~\ref{chain}. Their sum in absolute value is at most
+\[
+ \exp(3R)\sum_{m\ge3}3^m R^{m-1}
+       \left(\frac{m^2}{4^{m-1}}\right)^k .
+\]
+The initial ratio in parentheses is $9/16$ and successive ratios decrease by a factor at most $4/9$. This bound tends to zero. Local uniform convergence gives the derivative assertion. In particular
+\[
+ \Lag F_\infty(1)=\tfrac7{12}\exp(-9/2)
+  \left(\tfrac7{12}\exp(3/2)-\tfrac{21}{4}\right)<0.
+\]
+We now keep the terms of order $1/k$ and higher in the first two contributions, to make the cutoff effective.
+
+\section{A uniform rational estimate}
+For $h=1/k$ put $P_{a,b}(h)=\prod_{i=a}^{b-1}(1-ih)$ and $P_d=P_{0,d}$. Define
+\begin{align*}
+ C_d(h)&=\frac{(-3)^d}{d!}P_d(h)^2,\\
+ D_d^*(h)&=\frac{7}{12}\frac{(-3/2)^d}{d!}P_d(h)
+       \sum_{\ell=0}^d\fall d\ell\,(h/3)^\ell P_{\ell,d}(h),\\
+ V(T,h)&=\sum_{d=0}^{26}T^d\left(C_d(h)+T D_d^*(h)\right).
+\end{align*}
+Here $\fall d\ell$ uses the same falling factorial convention. For $d\le k$ the first term comes exactly from $u_0$, and the second comes from $p(2)$ using \eqref{two} with $\epsilon_{k,d}$ omitted. Indeed $P_d=k^{-d}\fall k d$, so the denominator $\fall k\ell$ cancels.
+
+\begin{lemma}\label{approx}
+For $k\ge64$ and $j=0,1,2$,
+\[
+ \left|F_k^{(j)}(1)-\partial_T^j V(1,1/k)\right|<10^{-6}.
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{scaled} differentiation at $T=1$ multiplies the coefficients by at most $9k^2$. The absolute sum of the terms with $u_i$, $i\ge2$, is at most
+\[
+ 27\sum_{m\ge3}3^m\left(\frac{m^2}{4^{m-1}}\right)^k
+ \le 27\cdot54(9/16)^k.
+\]
+Indeed $\sum_d3^d/d!<27$, and the ratio of successive summands is at most $3(4/9)^k<1/2$. Replacing $u_1$ by the approximation just described costs at most $27(2^{-k}+(k+2)4^{-k})$ before differentiation. To truncate at $d=26$, observe that $0\le P_{a,d}\le1$ on $0\le a\le d\le k$ and the sum in $D_d^*$ is at most $\sum_{\ell\ge0}3^{-\ell}=3/2$. Thus the tail after differentiation is at most
+\[
+ 2\sum_{d\ge27}(d+1)^2\frac{3^d}{d!}
+ \le 4\cdot28^2\frac{3^{27}}{27!}.
+\]
+The ratio here is less than $1/2$. Altogether an upper bound is
+\[
+ 9k^2\cdot27\left(54(9/16)^k+2^{-k}+(k+2)4^{-k}\right)
+ +4\cdot28^2\frac{3^{27}}{27!}.
+\]
+Each $k$-dependent term decreases from $k=64$ on. At $64$ the displayed expression is less than $6\cdot10^{-9}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cutoff}]
+Lemma~\ref{boundary} and Proposition~\ref{low} give stability through order four. For $5\le k\le63$, substituting the integer recurrence \eqref{Q} into \eqref{scaled} gives
+\[
+ -7126<10^6\max_{5\le k\le63}\Lag F_k(1)<-7125.
+\]
+The short verification in Appendix~\ref{checks} uses only integer addition and multiplication followed by rational comparisons.
+
+For $k\ge64$ the bounds below hold throughout $0\le h\le1/64$. For each polynomial $p(h)=\sum_i a_i h^i$ the lower entry rounds down $10^6(a_0+\sum_{i\ge1}\min(a_i,0)/64^i)$ and the upper entry rounds up the same expression with $\max$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$p$ & Lower & Upper\\
+\midrule
+$V(1,h)$ &167285&179948\\
+$\partial_T V(1,h)$ &$-214812$&$-214063$\\
+$\partial_T^2 V(1,h)$ &350464&363069\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lemma~\ref{approx} gives $F_k(1)>0.167$, $|F_k'(1)|<0.215$ and $F_k''(1)>0.350$. Since $0.215^2-0.167\cdot0.350<-1/200$, this proves \eqref{uniform}. The Laguerre inequality excludes real-rootedness of this real section, as required.
+\end{proof}
+
+\section{Linearly many nonreal zeros}
+We return to \eqref{scaled}, retaining all values of $d$. In the two leading layers one can control cancellation on disks of radius proportional to $k$. The useful quantity is a ratio of two scaled Laguerre polynomials.
+
+\begin{theorem}\label{many}
+Let $N_k$ count distinct conjugate pairs of nonreal zeros of $\E_k(\,\cdot\,,y_k)$. Then
+\[
+ N_k\ \ge\ \max\left\{0,\left\lfloor\frac{k}{40\pi}+\frac12\right\rfloor-12\right\}.
+\]
+The pairs counted by the bound are simple.
+\end{theorem}
+
+\subsection{A relative approximation}
+For this section set $a=7/12$, $R=k/20$ and
+\[
+ H(T)=\sum_{d=0}^k C_d(1/k)T^d,\qquad A(T)=H(T/2).
+\]
+The roots $\rho_i$ of $H$ are positive and satisfy
+\begin{equation}\label{moments}
+ \rho_i\ge k/12,\qquad
+ \sum_i\frac1{\rho_i}=3,\qquad
+ \sum_i\frac1{\rho_i^2}=\frac{18}{k}-\frac{9}{k^2}.
+\end{equation}
+Indeed $H(T)=k!(-3T/k^2)^k L_k^{\rm Lag}(k^2/(3T))$. The zeros of $L_k^{\rm Lag}$ are below $4k$. To see this, put $q_j=(-1)^j j! L_j^{\rm Lag}$. Its coefficients give $q_0=1$, $q_1=s-1$ and
+$q_{j+1}=(s-2j-1)q_j-j^2q_{j-1}$. Thus $q_k$ is the characteristic polynomial of a symmetric tridiagonal matrix with diagonal $1,3,\ldots,2k-1$ and off-diagonal $1,2,\ldots,k-1$. Its maximum absolute row sum is below $4k$. The two sums in \eqref{moments} follow from the first two nonconstant coefficients of $H$.
+
+\begin{lemma}\label{rel}
+For $k\ge1500$ there is a holomorphic function $b$ on a neighbourhood of $|T|\le R$ with
+\[
+ F_k(T)=H(T)+aT A(T)b(T),\qquad |b(T)-1|<1/5\quad (|T|\le R).
+\]
+\end{lemma}
+\begin{proof}
+The expression for $D_d^*$, summed over $d\le k$ without truncation, gives
+\[
+ B(T):=a^{-1}\sum_{d=0}^k D_d^*(1/k)T^d
+ =\sum_{\ell=0}^k \frac{T^\ell A^{(\ell)}(T)}{3^\ell\fall{k}{\ell}} .
+\]
+By the product rule and $2\rho_i\ge k/6$,
+\[
+ \left|\frac{A^{(\ell)}(T)}{A(T)}\right|
+ \le \fall{k}{\ell}\,(k/6-R)^{-\ell}
+ \quad\Longrightarrow\quad
+ |B(T)/A(T)-1|\le\sum_{\ell\ge1}7^{-\ell}=1/6 .
+\]
+For the residual, let $E=(F_k-H-aTB)/T$, regular at zero. The same coefficient estimates as in Lemma~\ref{approx}, now with radius $R$, give
+\[
+ |E|\le \exp(3R)\left(54R(9/16)^k+2^{-k}+(k+2)4^{-k}\right).
+\]
+Indeed $m\ge3$ contributes at most $\exp(3R)\,3^m R^{m-2}(m^2/4^{m-1})^k$ and the ratio is at most $3R(4/9)^k<1/2$. Also $|A|\ge(7/10)^k$. Since $\exp(3/20)<7/6$,
+\[
+ \left|\frac{E}{aA}\right|
+ \le \frac{12}{7}(54R+k+3)(15/16)^k<1/100.
+\]
+The last bound decreases from $k=1500$ on. Taking $b=B/A+E/(aA)$ proves the claim.
+\end{proof}
+
+\subsection{Counting by the argument of a ratio}
+\begin{proof}[Proof of Theorem~\ref{many}]
+Take any integer $j\ge12$ such that
+\[
+ s=\frac{2(2j+1)\pi}{3}\le k/30.
+\]
+Then $s>50$, $k\ge1500$ and $|T-\ii s|\le s/2$ lies in $\HH\cap\{|T|\le R\}$. Use the analytic logarithm $W=\log(A/H)$ vanishing at zero on $|T|\le R$. On the smaller disk, for every $\lambda\ge0$ we have $|1-\lambda T|\ge\sqrt3/2$ because $|\arg T-\pi/2|\le\pi/6$. Integrating the logarithmic derivatives of the factors in the scaling parameter gives
+\[
+ W(T)=\sum_i\int_{1/2}^1\frac{T/\rho_i}{1-vT/\rho_i}\,dv .
+\]
+Subtracting the constant integrands $T/\rho_i$ and using \eqref{moments} yields
+\[
+ |W(T)-3T/2|
+ \le \frac{3}{8}\frac{2}{\sqrt3}\frac{18}{k}|T|^2
+ <0.39|T| .
+\]
+Use the principal logarithms of $aT$ and $b$. On the circle $|T-\ii s|=s/2$,
+\[
+ |W(T)-3T/2|+|\log(aT)|+|\log b(T)|
+ <0.585s+\log s+\pi+1/4<3s/4 .
+\]
+Here $1<a|T|<s$. The last inequality holds at $50$ and the difference increases. By Rouch\'e's theorem
+\[
+ W(T)+\log(aT)+\log b(T)-(2j+1)\pi\ii
+\]
+has one simple zero in the disk, by comparison with $3(T-\ii s)/2$. Exponentiating shows that this zero is a simple zero of $F_k$. The disks can overlap, but the logarithms are chosen on common domains and the target values are distinct. Thus each admissible $j$ contributes a distinct upper half-plane zero. Counting these integers and conjugating proves the theorem.
+\end{proof}
+
+\section{A necessary condition on every interval of weights}
+
+The obstruction persists for a large class of positive weights. Put
+\[
+ P_\lambda(t,y)=\sum_{d=0}^k \lambda_d (-yt)^d U_{k,d}(t),
+ \qquad \lambda_0,\ldots,\lambda_k>0.
+\]
+Thus \eqref{E} corresponds to $\lambda_d=\fall{k}{d}$.
+
+\begin{theorem}\label{weights}
+Let $k\ge24$. If $P_\lambda$ is real stable, then for every interval
+$[i,i+l]\subseteq[0,k]$ with integral endpoints, every $v>0$ and every
+integer $n\ge1$, the polynomial
+\[
+ f(v)=\sum_{j=0}^l\binom lj \lambda_{i+j}v^j
+\]
+satisfies
+\begin{equation}\label{spread}
+ \frac{f(v)^2}{\lambda_i\lambda_{i+l}v^l}
+ \ \ge\ 2^{n(l-n)}(2/5)^n .
+\end{equation}
+In particular, for $l=2h$,
+\[
+ \frac{\lambda_{i+h}^2}{\lambda_i\lambda_{i+2h}}
+ \ \ge\ 2^{h^2-4h}(2/5)^h.
+\]
+\end{theorem}
+
+\begin{proof}
+First extract the consecutive terms, with the binomial normalization.
+Differentiate $i$ times in $y$, reverse the degree $k-i$ polynomial
+by $p(y)\mapsto y^{k-i}p(-1/y)$, differentiate $k-i-l$ times
+and reverse again at degree $l$. Each operation preserves stability
+by the upper half-plane property of $-1/y$ and the derivative theorem
+for stable polynomials. The latter follows from Gauss--Lucas after
+fixing the other argument in $\HH$. The leading coefficient cannot
+vanish there by taking a limit at imaginary infinity. Dividing out a
+nonzero constant and $(-t)^i$ gives the stable polynomial
+\[
+ P(t,y)=\sum_{j=0}^l\frac{\binom lj}{\binom{k}{i+j}}
+ \lambda_{i+j}(-yt)^j U_{k,i+j}(t).
+\]
+Indeed the multiplier is proportional to
+$(i+j)!(k-i-j)!/(j!(l-j)!)$. At $t=-\epsilon$ and $y=v/\epsilon$
+the polynomials in $v$ are real-rooted. Letting $\epsilon$ decrease
+to zero shows that $f$ has only negative real zeros.
+
+Set $x=-z$, $t=-z/(1+z)$ and $y=v(1+z)^2/z$.
+By the generating identity in Section~3,
+\[
+ (1+z)^{i-k-2}P(t,y)=\sum_{m\ge1}(-z)^{m-1}A_m(v),\qquad
+ A_m(v)=\sum_{j=0}^l\frac{\binom lj}{\binom{k}{i+j}}
+ \lambda_{i+j}v^j p_{k,i+j}(m)
+\]
+for $0<|z|<1$. We have $A_1=f$. By Lemma~\ref{chain},
+\[
+ A_m(v)\le 3^m m^{2k-i} f(v/m),\qquad
+ 2^{2k-i} f(v/2)\le A_2(v)\le 2\cdot 2^{2k-i} f(v/2).
+\]
+The last bounds use the all-two chain and the geometric series
+$\sum_{a\ge0}2^{-a}$ for the number of ones.
+
+Write $b=f(v)/A_2(v)$, so $0<b\le2^{i+l-2k}\le2^{-k}$.
+For $m\ge3$ factor $f$ into linear factors to obtain
+\[
+ \frac{f(v)^{m-2} f(v/m)}{f(v/2)^{m-1}}
+ \le (2^{m-1}/m)^l .
+\]
+Indeed $(1+s)^{m-2}(1+s/m)/(1+s/2)^{m-1}$ increases to
+$2^{m-1}/m$ on $s\ge0$ by logarithmic differentiation.
+It follows on $|z-b|=b/10$ that the tail from $m=3$ on,
+divided by $f(v)$, has modulus at most
+\[
+ \sum_{m\ge3}3^m(11/10)^{m-1}
+       (m/2^{m-1})^{2k-i-l}
+ \le \frac{27(11/10)^2(3/4)^k}{1-(33/10)(2/3)^k}<1/10.
+\]
+Here the last inequality holds at $k=24$ and the bound decreases.
+By Rouch\'e's theorem there is a unique simple zero $z(v)$
+inside this circle, real by conjugation and positive by location.
+The zero is analytic locally in $v$ and the local choices agree by
+uniqueness and continuity of the disks.
+
+The real function $y(v)=v(1+z(v))^2/z(v)$ is nondecreasing.
+If $y'(v)<0$, then $z'(v)>0$ since $z(v)<1$.
+Thus $t'(v)=-z'(v)/(1+z(v))^2<0$. Continuing to $v-\ii\epsilon$
+for small positive $\epsilon$ makes both $y$ and $t$ lie in $\HH$,
+contradicting stability. The disk bounds give
+\[
+ \frac{10}{11}
+ \le\frac{y(v)}{2^{2k-i}v f(v/2)/f(v)}
+ \le \frac{20}9(1+11\cdot2^{-24}/10)^2<\frac{25}{11}.
+\]
+Compare $y(2^a v)$ with $y(2^{a-n}v)$ for $1\le a\le n$ and
+multiply. Telescoping yields
+\[
+ f(2^n v)f(2^{-n}v)\le (5/2)^n 2^{n^2} f(v)^2 .
+\]
+Using the top term in the first factor and the constant term in
+the second proves \eqref{spread}. For the midpoint estimate take
+$n=h$ when $h>0$. Newton's inequalities for $f$ show that the
+sequence $\lambda_{i+j}$ is log-concave. Choose $v$ so that
+$\lambda_{i+j}v^j$ is maximal at $j=h$. Then
+$f(v)\le2^{2h}\lambda_{i+h}v^h$, as required.
+\end{proof}
+
+In particular, for any integer $N\ge k\ge24$ both choices
+$\lambda_d=\binom Nd$ and $\lambda_d=\binom N{k-d}$ fail.
+For the first take $i=0$, $l=k$, $v=k/N$. Then
+$\lambda_k v^k\ge1$ and $f(v)\le 2^k\exp(k)$, since
+$\lambda_j v^j\le k^j/j!$. At $n=\lfloor k/2\rfloor$ the right
+side of \eqref{spread} exceeds $2^{(k^2-1-3k)/4}>2^{5k}$, whereas
+$(2\exp(1))^{2k}<2^{5k}$. For reversed weights replace $v$ by its
+reciprocal.
+
+\subsection{A binomially weighted bivariate polynomial}
+For a concrete comparison consider the explicitly defined family
+\[
+ B_k(t,y)=\sum_{d=0}^k\binom kd (-yt)^d U_{k,d}(t).
+\]
+This is a bivariate reweighting. We make no identification of $B_k$
+with the trivariate polynomial mentioned in \cite[Conjecture~6.4]{Xie}.
+
+
+\begin{corollary}\label{bin}
+The polynomial $B_k$ is real stable exactly for $1\le k\le9$.
+At order ten there are numbers
+\[
+ 41052<\alpha_{10}<41053,\qquad 122004<\beta_{10}<122005
+\]
+such that for real $y$ the section has one nonreal conjugate pair
+if $\alpha_{10}<y<\beta_{10}$ and only real zeros otherwise.
+\end{corollary}
+\begin{proof}
+The preceding argument with $N=k$ handles $k\ge24$. The rest
+uses the same integer procedure as Proposition~\ref{low}.
+For $10\le k\le23$ and $y=\lfloor 8\cdot4^k/k^2\rfloor$,
+the degree is $3k-1$ and there are exactly $3k-3$ distinct real
+zeros. The discriminant is nonzero in every case.
+At $k=10$ the discriminant divided by $y^{90}$ has degree $290$,
+is nonzero at zero, and has exactly two real zeros, one in
+each indicated interval. At $y=-1,0,1,50000,200000$ the real
+zero counts are $29,19,29,27,29$. Continuity from the two
+exterior intervals gives real-rootedness at both endpoints.
+
+For $1\le k\le9$, the discriminant in $t$ divided by $y^{k(k-1)}$
+has degree $3k^2-k$ and no real zeros. The sections at $-1,0,1$
+have respectively $3k-1$, $2k-1$, $3k-1$ simple real zeros.
+As in Proposition~\ref{low} this covers all real sections.
+The limiting polynomial in the proof of Lemma~\ref{boundary}
+is now $\sum_{d=0}^k\binom kd^2(-z)^d$.
+It has $k$ simple positive zeros, as verified by the same
+interval test. Thus the proof of that lemma applies.
+\end{proof}
+
+\assist
+
+
+\clearpage
+\appendix
+\section{Reproducing the rational calculations}\label{checks}
+
+\subsection{Discriminants and real roots}
+For each $k=1,\ldots,5$ put $m=3k-1$. The discriminant has total degree $2m-2$ in the coefficients, each of which has degree at most $k$ in $r$. For $r=1,\ldots,1+k(2m-2)$, compute
+\[
+ (-1)^{m(m-1)/2}\frac{\Res_t(p,p')}{[t^m]p},
+ \qquad p(t)=\E_k(t,r),
+\]
+by the Sylvester determinant. If these entries form a list $a$, start with $q=0$ and $b=1$. At step $j$, starting at zero, add $a_1 b/j!$ to $q$, replace $b$ by $(r-1-j)b$ and replace $a$ by its list of successive forward differences. Stop when $a$ is empty. Newton interpolation gives $q=\Delta_k$. Check the order of vanishing at zero and remove this power.
+
+For a polynomial $p=\sum_{i=0}^n p_i r^i$ with $p_0p_n\ne0$, transform the positive or negative half-line by $r=\pm z/(1-z)$. After multiplication by $n!(1-z)^n$, the Bernstein coefficients of the result are
+\[
+ b_i=(\pm1)^i i!(n-i)!\,p_i.
+\]
+In any subinterval, the number of sign changes of its coefficients, ignoring zeros, bounds the number of interior roots by Descartes' rule after reversing this transformation on that interval. Zero changes certify emptiness and one change certifies a single simple root. For more changes or finer isolation, bisect. Repeatedly replace the list by adjacent averages, recording the first element at each step for the left half and the last elements in reverse order for the right half. The newly shared endpoint is checked for nonvanishing at every split. This procedure terminates on the entries of Proposition~\ref{low}. It applies to both $D_k$ and the sample sections. The file \fl{discriminant.py} implements these steps with exact integers and rational arithmetic.
+
+\subsection{Values and derivatives}
+Let $B=16\cdot4^k$ and $M=2k-1$. For $j=0,1,2$, the integer $k^{2k}B^M F_k^{(j)}(1)$ is
+\[
+ \sum_{d=0}^k\sum_{i=0}^M
+ \fall{d+i}{j}(-3)^d\fall{k}{d}\, k^{2k-2d}
+       7^i B^{M-i} u_{k,d,i}.
+\]
+The falling factorial is zero when its upper argument is smaller than its lower argument. In \fl{obstruction.py}, the operator $L_m$ sends each $a t^i$ to $(i+1)a t^i+(m+i+2)a t^{i+1}$. Apply \eqref{Q} and convolve with the coefficients of $(1+t)^d$. Substitution in the display gives the finite comparison. Polynomial multiplication in $h$ gives the remaining three coefficient bounds.
+
+A separate implementation, \fl{independent.py}, derives the input coefficients from multichain differences, computes symbolic discriminants and checks root counts by rational isolation. It also rechecks the bounds for $V$ by interpolation at $h=1/64,\ldots,1/116$ using the degree bound $52$. Only this second check requires SymPy.
+
+\subsection{Binomial weights}
+The program \fl{binomial.py} replaces the falling factorial by
+$\binom kd$ and uses the same determinant, interpolation and
+subdivision routines for Corollary~\ref{bin}. The program \fl{bin\_first.py}
+checks the discriminant and isolating intervals at order ten. The first program tests the
+limiting polynomial at twice the variable so that a root at one
+is not a subdivision point. For $10\le k\le23$ one can check
+nonvanishing of the discriminant either by the resultant or by
+parity. The certified real zeros are simple and exhaust the
+real line. The two remaining zeros must form a conjugate pair.
+The independent program \fl{bin\_matrix.py} reconstructs the
+coefficients from multichains, computes discriminants with FLINT
+and isolates their real zeros with SymPy. It compares the coefficient
+digests in \fl{runs/binomial2.txt}.
+
+For the sections $p$ themselves this program counts real zeros by
+the signature of the symmetric coefficient matrix of
+\[
+ \frac{p(x)p'(y)-p(y)p'(x)}{x-y}.
+\]
+Indeed evaluation at the distinct zeros diagonalizes the form with
+entries $p'(\rho)^2$. The evaluation vectors are independent by
+the Vandermonde determinant. Each real zero contributes one
+positive square. For a conjugate pair replace the two vectors
+by the real and imaginary parts of one of them. The resulting
+two-dimensional block has negative determinant and signature zero.
+The computation checks that the matrix is nonsingular, which
+also rules out repeated zeros. Its characteristic polynomial has
+only real roots, so the numbers of positive and negative eigenvalues
+are given exactly by the sign variations for the two signs of the
+argument.
+
+\begin{thebibliography}{9}
+\bibitem{Xie}
+Q. Xie,
+\href{https://doi.org/10.5281/zenodo.24698277}{Real stability, path hard-core models, and differential preservers for Jacobi--Stirling descent polynomials}, 2026.
+\bibitem{GLZ}
+I.~M. Gessel, Z. Lin and J. Zeng,
+\href{https://doi.org/10.1016/j.ejc.2012.06.008}{Jacobi--Stirling polynomials and $P$-partitions},
+\emph{European J. Combin.} \textbf{33} (2012), 1987--2000.
+\end{thebibliography}
+\end{document}

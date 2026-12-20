@@ -1,0 +1,16 @@
+independent derivative bounds 0 167285 179948
+independent derivative bounds 1 -214812 -214063
+independent derivative bounds 2 350464 363069
+multichain discriminant 1 2 [] 87d31084c50ffd78f83516e02222e490224fd6dd102ce04eaed5976b35420fd4
+multichain discriminant 2 10 [] 4f2c5f9e8e4cce20903eb5e78edcfd4e70cdb02b270943fc457aa8d9d0b8e7ca
+multichain discriminant 3 24 [] 4466efc645ef282a35fe0b61e9d9cde4025723f14daf7d89f92e71dda435cf74
+multichain discriminant 4 44 [] 71a6717343e8bdeaedae952a992cc84852bf1616d3d183e5ccd54a1ae9db6e5a
+multichain discriminant 5 70 [((2734199393/34187433, 246104660/3077203), 1), ((5187342383/13920115, 3884595334/10424223), 1)] 88a4c9021c30ae0fdf6b616acbbc42a799831e0801365ea3dcf072290fdde2ae
+verified through 10
+verified through 20
+verified through 30
+verified through 40
+verified through 50
+verified through 60
+all orders 5 to 63 7408f4d538caaba12fdb2c5fe104f7451b9ab9bb95f554fb4086a8f47793f6e6
+All independent checks passed.
